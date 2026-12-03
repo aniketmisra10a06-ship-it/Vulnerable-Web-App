@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Admin{% endblock %}
+{% block content %}
+<div class="page-header"><h1>Admin Overview</h1></div>
+
+<div class="card">
+  <h2>Customers ({{ customers|length }})</h2>
+  <table class="data-table">
+    <thead><tr><th>ID</th><th>Company</th><th>Contact</th><th>Email</th><th>Tier</th><th>Loyalty pts</th></tr></thead>
+    <tbody>
+      {% for c in customers %}
+      <tr><td>{{ c.id }}</td><td>{{ c.company_name }}</td><td>{{ c.contact_name }}</td><td>{{ c.email }}</td><td>{{ c.account_tier }}</td><td>{{ c.loyalty_points }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>Users ({{ users|length }})</h2>
+  <table class="data-table">
+    <thead><tr><th>ID</th><th>Username</th><th>Email</th><th>Role</th><th>Customer ID</th></tr></thead>
+    <tbody>
+      {% for u in users %}
+      <tr><td>{{ u.id }}</td><td>{{ u.username }}</td><td>{{ u.email }}</td><td>{{ u.role }}</td><td>{{ u.customer_id or '—' }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>Overdue Invoices ({{ overdue_invoices|length }})</h2>
+  <table class="data-table">
+    <thead><tr><th>Invoice #</th><th>Customer</th><th>Amount</th><th>Due</th></tr></thead>
+    <tbody>
+      {% for i in overdue_invoices %}
+      <tr><td><a href="{{ url_for('invoice_detail', invoice_id=i.id) }}">{{ i.invoice_number }}</a></td><td>{{ i.company_name }}</td><td>${{ "%.2f"|format(i.amount) }}</td><td>{{ i.due_date }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

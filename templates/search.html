@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Search{% endblock %}
+{% block content %}
+<div class="page-header"><h1>Search Shipments</h1></div>
+<div class="card">
+  <input type="text" id="q" placeholder="Tracking number, city, or address..." class="search-box">
+  <div id="queryBanner" class="muted small" style="margin-top:8px;"></div>
+  <table class="data-table" style="margin-top:16px;">
+    <thead><tr><th>Tracking #</th><th>Customer</th><th>Destination</th><th>Status</th><th>Service</th></tr></thead>
+    <tbody id="results"></tbody>
+  </table>
+</div>
+
+<script>
+// Pre-fill from ?q= so a search can be linked/bookmarked.
+const params = new URLSearchParams(window.location.search);
+const initialQ = params.get('q') || '';
+document.getElementById('q').value = initialQ;
+
+function runSearch(q) {
+  // Echo back what the user searched for.
+  // NOTE: inserted via innerHTML rather than textContent.
+  document.getElementById('queryBanner').innerHTML = q ? ('Showing results for: ' + q) : '';
+
+  if (!q) { document.getElementById('results').innerHTML = ''; return; }
+
+  fetch('/api/shipments/search?q=' + encodeURIComponent(q))
+    .then(r => r.json())
+    .then(data => {
+      const tbody = document.getElementById('results');
+      if (!Array.isArray(data)) { tbody.innerHTML = '<tr><td colspan="5" class="muted">' + (data.error || 'Error') + '</td></tr>'; return; }
+      tbody.innerHTML = data.map(function (s) {
+        return '<tr>' +
+          '<td>' + s.tracking_number + '</td>' +
+          '<td>' + s.company_name + '</td>' +
+          '<td>' + s.destination_city + ', ' + s.destination_state + '</td>' +
+          '<td>' + s.status + '</td>' +
+          '<td>' + s.service_level + '</td>' +
+          '</tr>';
+      }).join('') || '<tr><td colspan="5" class="muted">No matches.</td></tr>';
+    });
+}
+
+document.getElementById('q').addEventListener('input', function (e) {
+  runSearch(e.target.value);
+});
+
+if (initialQ) { runSearch(initialQ); }
+</script>
+{% endblock %}

@@ -1,0 +1,98 @@
+{
+  "info": {
+    "name": "MeridianTMS API",
+    "description": "Partner/internal API collection for MeridianTMS. Auth is via the mtms_session cookie set at /login; Postman's cookie jar will pick it up automatically after logging in once through the browser-equivalent login request below.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/x-www-form-urlencoded"}],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {"key": "username", "value": "{{username}}"},
+                {"key": "password", "value": "{{password}}"}
+              ]
+            },
+            "url": {"raw": "{{base_url}}/login", "host": ["{{base_url}}"], "path": ["login"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Shipments",
+      "item": [
+        {
+          "name": "Search shipments",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{base_url}}/api/shipments/search?q=", "host": ["{{base_url}}"], "path": ["api", "shipments", "search"], "query": [{"key": "q", "value": ""}]}
+          }
+        },
+        {
+          "name": "Get shipment by ID",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{base_url}}/api/shipments/1", "host": ["{{base_url}}"], "path": ["api", "shipments", "1"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "item": [
+        {
+          "name": "Get customer by ID",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{base_url}}/api/customers/1", "host": ["{{base_url}}"], "path": ["api", "customers", "1"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Loyalty",
+      "item": [
+        {
+          "name": "Get balance",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{base_url}}/api/loyalty/balance", "host": ["{{base_url}}"], "path": ["api", "loyalty", "balance"]}
+          }
+        },
+        {
+          "name": "Redeem points",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"cost\": 500\n}"},
+            "url": {"raw": "{{base_url}}/api/loyalty/redeem", "host": ["{{base_url}}"], "path": ["api", "loyalty", "redeem"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Internal",
+      "item": [
+        {
+          "name": "Health",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{base_url}}/api/internal/health", "host": ["{{base_url}}"], "path": ["api", "internal", "health"]}
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {"key": "base_url", "value": "http://localhost:5000"},
+    {"key": "username", "value": ""},
+    {"key": "password", "value": ""}
+  ]
+}

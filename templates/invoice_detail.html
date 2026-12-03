@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ invoice.invoice_number }}{% endblock %}
+{% block content %}
+<div class="page-header"><h1>Invoice {{ invoice.invoice_number }}</h1></div>
+<div class="card invoice">
+  <div class="invoice-row"><span>Bill to</span><strong>{{ invoice.company_name }}</strong></div>
+  <div class="invoice-row"><span>Billing address</span><span>{{ invoice.billing_address }}</span></div>
+  <div class="invoice-row"><span>Shipment</span><span>{{ invoice.tracking_number }}</span></div>
+  <div class="invoice-row"><span>Issued</span><span>{{ invoice.issued_date }}</span></div>
+  <div class="invoice-row"><span>Due</span><span>{{ invoice.due_date }}</span></div>
+  <div class="invoice-row"><span>Status</span><span class="status status-{{ invoice.status|lower }}">{{ invoice.status }}</span></div>
+  <div class="invoice-total"><span>Amount Due</span><strong>${{ "%.2f"|format(invoice.amount) }}</strong></div>
+</div>
+{% endblock %}

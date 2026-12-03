@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Dispatch Queue{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>Dispatch Queue</h1>
+</div>
+<div class="card">
+  <table class="data-table">
+    <thead><tr><th>Tracking #</th><th>Customer</th><th>Destination</th><th>Status</th><th>Service</th><th></th></tr></thead>
+    <tbody>
+      {% for s in shipments %}
+      <tr>
+        <td>{{ s.tracking_number }}</td>
+        <td>{{ s.company_name }}</td>
+        <td>{{ s.destination_city }}, {{ s.destination_state }}</td>
+        <td><span class="status status-{{ s.status|replace(' ', '')|lower }}">{{ s.status }}</span></td>
+        <td>{{ s.service_level }}</td>
+        <td><a href="{{ url_for('shipment_detail', shipment_id=s.id) }}">Open</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

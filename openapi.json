@@ -1,0 +1,120 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "MeridianTMS API",
+    "description": "Transportation management API for Meridian Freight Logistics partners and internal tooling. Session auth via the mtms_session cookie (JWT).",
+    "version": "2.3.1",
+    "contact": {"name": "Meridian Platform Engineering", "email": "platform-eng@meridianfreight.com"}
+  },
+  "servers": [
+    {"url": "http://localhost:5000", "description": "Local / practice instance"}
+  ],
+  "paths": {
+    "/api/shipments/search": {
+      "get": {
+        "summary": "Free-text shipment search",
+        "description": "Searches tracking number, destination city, and destination address.",
+        "parameters": [
+          {"name": "q", "in": "query", "required": false, "schema": {"type": "string"}}
+        ],
+        "responses": {
+          "200": {"description": "Matching shipments", "content": {"application/json": {"schema": {"type": "array", "items": {"$ref": "#/components/schemas/ShipmentSummary"}}}}},
+          "400": {"description": "Query failed"}
+        }
+      }
+    },
+    "/api/shipments/{id}": {
+      "get": {
+        "summary": "Get shipment by ID",
+        "parameters": [
+          {"name": "id", "in": "path", "required": true, "schema": {"type": "integer"}}
+        ],
+        "responses": {
+          "200": {"description": "Shipment record", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Shipment"}}}},
+          "404": {"description": "Not found"}
+        }
+      }
+    },
+    "/api/customers/{id}": {
+      "get": {
+        "summary": "Get customer account by ID",
+        "parameters": [
+          {"name": "id", "in": "path", "required": true, "schema": {"type": "integer"}}
+        ],
+        "responses": {
+          "200": {"description": "Customer record", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Customer"}}}},
+          "404": {"description": "Not found"}
+        }
+      }
+    },
+    "/api/loyalty/balance": {
+      "get": {
+        "summary": "Get current user's loyalty point balance",
+        "responses": {"200": {"description": "Balance"}}
+      }
+    },
+    "/api/loyalty/redeem": {
+      "post": {
+        "summary": "Redeem loyalty points for shipping credit",
+        "requestBody": {
+          "content": {"application/json": {"schema": {"type": "object", "properties": {"cost": {"type": "integer", "default": 500}}}}}
+        },
+        "responses": {"200": {"description": "Redemption result"}, "400": {"description": "Insufficient points"}}
+      }
+    },
+    "/api/internal/health": {
+      "get": {
+        "summary": "Internal service health/diagnostics",
+        "description": "Unauthenticated. Intended for internal monitoring only; not linked from the UI.",
+        "responses": {"200": {"description": "Health payload"}}
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ShipmentSummary": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "integer"},
+          "tracking_number": {"type": "string"},
+          "destination_city": {"type": "string"},
+          "destination_state": {"type": "string"},
+          "status": {"type": "string"},
+          "service_level": {"type": "string"},
+          "company_name": {"type": "string"}
+        }
+      },
+      "Shipment": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "integer"},
+          "tracking_number": {"type": "string"},
+          "customer_id": {"type": "integer"},
+          "origin_warehouse_id": {"type": "integer"},
+          "destination_city": {"type": "string"},
+          "destination_state": {"type": "string"},
+          "destination_address": {"type": "string"},
+          "status": {"type": "string"},
+          "weight_kg": {"type": "number"},
+          "service_level": {"type": "string"},
+          "vehicle_id": {"type": "integer"},
+          "created_at": {"type": "string"},
+          "eta": {"type": "string"}
+        }
+      },
+      "Customer": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "integer"},
+          "company_name": {"type": "string"},
+          "contact_name": {"type": "string"},
+          "email": {"type": "string"},
+          "phone": {"type": "string"},
+          "billing_address": {"type": "string"},
+          "account_tier": {"type": "string"},
+          "loyalty_points": {"type": "integer"}
+        }
+      }
+    }
+  }
+}

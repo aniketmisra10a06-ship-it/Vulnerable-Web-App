@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>{{ customer.company_name }}</h1>
+  <div class="tier-badge">{{ customer.account_tier }} account · {{ customer.loyalty_points }} loyalty pts</div>
+</div>
+
+<div class="card">
+  <h2>Recent Shipments</h2>
+  <table class="data-table">
+    <thead><tr><th>Tracking #</th><th>Destination</th><th>Status</th><th>Service</th><th></th></tr></thead>
+    <tbody>
+      {% for s in shipments %}
+      <tr>
+        <td>{{ s.tracking_number }}</td>
+        <td>{{ s.destination_city }}, {{ s.destination_state }}</td>
+        <td><span class="status status-{{ s.status|replace(' ', '')|lower }}">{{ s.status }}</span></td>
+        <td>{{ s.service_level }}</td>
+        <td><a href="{{ url_for('shipment_detail', shipment_id=s.id) }}">View</a></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5" class="muted">No shipments yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>Loyalty Points</h2>
+  <p class="muted">Redeem points for shipping credit on your next order.</p>
+  <button id="redeemBtn" type="button">Redeem 500 pts for credit</button>
+  <span id="redeemResult" class="muted"></span>
+</div>
+
+<script>
+document.getElementById('redeemBtn').addEventListener('click', function () {
+  fetch('/api/loyalty/redeem', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({cost: 500})
+  }).then(r => r.json()).then(data => {
+    document.getElementById('redeemResult').textContent = JSON.stringify(data);
+  });
+});
+</script>
+{% endblock %}

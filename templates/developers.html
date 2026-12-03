@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}API / Developers{% endblock %}
+{% block content %}
+<div class="page-header"><h1>MeridianTMS API</h1></div>
+<div class="card">
+  <p>Internal and partner integrations can use the REST API below.</p>
+  <ul class="file-list">
+    <li><a href="{{ url_for('openapi_spec') }}">OpenAPI spec (openapi.json)</a></li>
+    <li><a href="{{ url_for('postman_collection') }}">Postman collection</a></li>
+  </ul>
+  <h2>Health / status</h2>
+  <p><a href="{{ url_for('internal_health') }}">/api/internal/health</a></p>
+</div>
+{% endblock %}

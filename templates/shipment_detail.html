@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}{{ shipment.tracking_number }}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>{{ shipment.tracking_number }}</h1>
+  <span class="status status-{{ shipment.status|replace(' ', '')|lower }}">{{ shipment.status }}</span>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <h2>Shipment Details</h2>
+    <dl class="kv">
+      <dt>Customer</dt><dd>{{ shipment.company_name }}</dd>
+      <dt>Origin</dt><dd>{{ shipment.origin_name }} ({{ shipment.origin_city }})</dd>
+      <dt>Destination</dt><dd>{{ shipment.destination_address }}, {{ shipment.destination_city }}, {{ shipment.destination_state }}</dd>
+      <dt>Service level</dt><dd>{{ shipment.service_level }}</dd>
+      <dt>Weight</dt><dd>{{ shipment.weight_kg }} kg</dd>
+      <dt>Vehicle</dt><dd>{{ shipment.plate or '—' }} ({{ shipment.driver_name or 'unassigned' }})</dd>
+      <dt>ETA</dt><dd>{{ shipment.eta }}</dd>
+    </dl>
+  </div>
+
+  <div class="card">
+    <h2>Documents</h2>
+    <ul class="file-list">
+      {% for d in documents %}
+      <li><a href="{{ url_for('get_shipment_upload', shipment_id=shipment.id, filename=d.original_filename) }}">{{ d.original_filename }}</a> <span class="muted">— {{ d.uploaded_by }}</span></li>
+      {% else %}
+      <li class="muted">No documents uploaded.</li>
+      {% endfor %}
+    </ul>
+    <a class="muted small" href="{{ url_for('browse_shipment_uploads', shipment_id=shipment.id) }}">Browse folder</a>
+    <form method="post" action="{{ url_for('upload_document', shipment_id=shipment.id) }}" enctype="multipart/form-data" class="upload-form">
+      <input type="file" name="file" required>
+      <button type="submit">Upload POD / BOL</button>
+    </form>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Tracking History</h2>
+  <ul class="timeline">
+    {% for e in events %}
+    <li>
+      <div class="timeline-time">{{ e.event_time }}</div>
+      <div class="timeline-body">
+        <strong>{{ e.status }}</strong> {% if e.location %}— {{ e.location }}{% endif %}
+        <div class="timeline-note">{{ e.note|safe }}</div>
+        <div class="muted small">— {{ e.author }}</div>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+
+  {% if user.role == 'customer' %}
+  <form method="post" action="{{ url_for('add_customer_note', shipment_id=shipment.id) }}" class="note-form">
+    <label>Add delivery instructions / note for dispatch</label>
+    <textarea name="note" rows="2" required></textarea>
+    <button type="submit">Add Note</button>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}

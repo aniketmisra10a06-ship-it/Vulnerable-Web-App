@@ -1,0 +1,13 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Index of /uploads/{{ shipment_id }}/</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body style="padding:40px;">
+<h2>Index of /uploads/{{ shipment_id }}/</h2>
+<ul class="file-list">
+  {% for f in files %}
+  <li><a href="{{ url_for('get_shipment_upload', shipment_id=shipment_id, filename=f) }}">{{ f }}</a></li>
+  {% else %}
+  <li class="muted">(empty)</li>
+  {% endfor %}
+</ul>
+</body></html>

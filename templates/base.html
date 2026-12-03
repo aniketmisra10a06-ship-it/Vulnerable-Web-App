@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="MeridianTMS v2.3.1">
+<title>{% block title %}MeridianTMS{% endblock %} · Meridian Freight Logistics</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+<div class="shell">
+  {% if user %}
+  <nav class="sidebar">
+    <div class="brand">Meridian<span>TMS</span></div>
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('search_page') }}">Search Shipments</a>
+    <a href="{{ url_for('developers') }}">API / Developers</a>
+    <div class="sidebar-footer">
+      <div class="whoami">{{ user.username }}<br><span class="role-tag">{{ user.role }}</span></div>
+      <a href="{{ url_for('logout') }}">Log out</a>
+    </div>
+  </nav>
+  {% endif %}
+  <main class="content">
+    {% block content %}{% endblock %}
+  </main>
+</div>
+</body>
+</html>
